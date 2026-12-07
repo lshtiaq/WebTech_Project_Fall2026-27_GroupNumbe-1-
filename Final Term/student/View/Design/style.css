@@ -3,7 +3,9 @@
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 body{
+    margin: 0;
     padding: 15px 15px;
+    background-color: white;
 }
 
 .header{
@@ -21,8 +23,8 @@ body{
     align-items: center;
     gap: 12px;
 }
-img{
-    display: flex;
+ .logo img{
+    display: block;
     height: 50px;
     width: 50px;
 }
@@ -74,6 +76,7 @@ img{
 }
 .sidebar{
     width: 20%;
+    flex-shrink: 0;
 }
 .sidebar a:hover {
     background-color: #063d70;
@@ -96,8 +99,9 @@ img{
     display: flex;
     flex-direction: column;
     border: 1px solid #d5dce5;
-    width:80%;
-    padding: 17px 17px 17px;
+    flex: 1;
+    min-width: 0;
+    padding: 17px;
 }
 .welcome-banner {
     background: linear-gradient(110deg, #06477f, #0877b9, #159fce);
@@ -189,7 +193,8 @@ img{
 
 
 .profile-container {
-    width: 80%;
+    flex: 1;
+    min-width: 0;
 }
 .profile-header{
     display: flex;
@@ -283,19 +288,15 @@ img{
 
 
 .editProfileBody {
-    
-
-    font-size: 18px;
-    background-color: #eaf1f9;
-    margin: 0;
-    padding: 15px 15px;
+    background-color: white;
 }
 
 .container {
     background-color: white;
-    border: 1px solid #d1dfef;
-    padding: 20px 25px;
-    width: 80%;
+    border: 1px solid #d5dce5;
+    padding: 17px;
+    flex: 1;
+    min-width: 0;
 }
 
 fieldset {
@@ -428,10 +429,17 @@ button#reset {
     color: white;
 }
 
-/* @media (max-width: 768px) {
+
+
+@media (max-width: 768px) {
     .header {
         flex-wrap: wrap;
         gap: 10px;
+    }
+
+    .user-section {
+        margin-left: 0;
+        flex-wrap: wrap;
     }
 
     .main-container {
@@ -442,10 +450,34 @@ button#reset {
         width: 100%;
     }
 
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar a {
+        flex: 1;
+        min-width: 120px;
+    }
+
     .dashboard,
     .profile-container,
     .container {
         width: 100%;
+        flex: none;
+    }
+
+    .stats-container {
+        flex-wrap: wrap;
+    }
+
+    .blue-card, .yellow-card, .red-card, .green-card {
+        flex: 1 1 40%;
+    }
+
+    .info-row {
+        flex-wrap: wrap;
+        gap: 5px;
     }
 
     .container td,
@@ -455,4 +487,4 @@ button#reset {
         width: 100%;
         padding: 6px 0;
     }
-} */
+}
