@@ -281,7 +281,7 @@ function saveProfile()
     };
 
     localStorage.setItem("studentProfile", JSON.stringify(profile));
-    window.location.href = "profile.html";
+    window.location.href = "profile.php";
 }
 
 
@@ -346,7 +346,7 @@ function updateBioCounter()
 
 function cancelEdit()
 {
-    window.location.href = "profile.html";
+    window.location.href = "profile.php";
 }
 
 document.addEventListener("DOMContentLoaded", function()
