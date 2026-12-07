@@ -8,21 +8,6 @@
     <script src="../../JS/auth.js" defer></script>
 </head>
 <body class="auth-body">
-    <header class="header auth-header">
-        <div class="logo-section">
-            <div class="logo">
-                <img src="../../Assets/aiub-logo.png" alt="AIUB Logo">
-            </div>
-            <div class="brand-name">
-                <h1>AIUB</h1>
-                <p>PLACEMENT HUB</p>
-            </div>
-        </div>
-        <div class="auth-header-link">
-            <span>Already registered?</span>
-            <a href="login.php">Login</a>
-        </div>
-    </header>
 
     <main class="auth-main">
         <section class="auth-card register-card">

@@ -497,26 +497,13 @@ button#reset {
     background: #f3f8fc;
 }
 
-.auth-header {
-    margin-bottom: 0;
-}
 
-.auth-header-link {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: #555;
-    font-size: 14px;
-}
-
-.auth-header-link a,
 .auth-switch a {
     color: #07549b;
     font-weight: bold;
     text-decoration: none;
 }
 
-.auth-header-link a:hover,
 .auth-switch a:hover {
     color: #0877b9;
     text-decoration: underline;
@@ -534,7 +521,6 @@ button#reset {
     max-width: 460px;
     background: white;
     border: 1px solid #d5dce5;
-    border-top: 5px solid #159fce;
     border-radius: 10px;
     padding: 32px;
     box-shadow: 0 8px 24px rgba(7, 84, 155, 0.08);
