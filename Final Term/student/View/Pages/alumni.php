@@ -22,7 +22,7 @@
       </div>
       <div class="user-section">
         <span id="userNameHeader">Welcome, ISHTIAQ AHMED</span>
-        <a href="../../index.html">Logout</a>
+        <a href="login.php">Logout</a>
       </div>
     </header>
     <div class="main-container">
