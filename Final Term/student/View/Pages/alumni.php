@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale = 1.0" />
     <title>AIUB PLACEMENT HUB</title>
     <link rel="stylesheet" href="../Design/style.css" />
-    <script src="../JS/script.js" defer></script>
+    <script src="../../JS/script.js" defer></script>
   </head>
 
   <body>
