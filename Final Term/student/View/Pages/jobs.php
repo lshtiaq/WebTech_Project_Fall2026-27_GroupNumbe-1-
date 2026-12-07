@@ -12,7 +12,7 @@
     <header class="header">
       <div class="logo-section">
         <div class="logo">
-          <img src="../Assets/aiub-logo.png" alt="AIUB Logo" />
+          <img src="../../Assets/aiub-logo.png" alt="AIUB Logo" />
         </div>
 
         <div class="brand-name">
@@ -28,10 +28,10 @@
     <div class="main-container">
         <aside class="sidebar">
             <nav>
-                <a href="dashboard.html" >Dashboard</a>
-                <a href="profile.html">My Profile</a>
-                <a href="editProfile.html">Edit Profile</a>
-                <a href="alumni.html">Alumni List</a>
-                <a href="jobs.html" class="active">Job Listings</a>
+                <a href="dashboard.php" >Dashboard</a>
+                <a href="profile.php">My Profile</a>
+                <a href="editProfile.php">Edit Profile</a>
+                <a href="alumni.php">Alumni List</a>
+                <a href="jobs.php" class="active">Job Listings</a>
             </nav>
         </aside>
