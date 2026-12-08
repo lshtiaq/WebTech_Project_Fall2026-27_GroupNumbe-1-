@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Login | AIUB Placement Hub</title>
+    <title>AIUB Placement Hub</title>
     <link rel="stylesheet" href="../Design/style.css">
     <script src="../../JS/auth.js" defer></script>
 </head>
@@ -13,8 +13,7 @@
     <main class="auth-main">
         <section class="auth-card">
             <div class="auth-card-heading">
-                <h2>Student Login</h2>
-                <p>Sign in to continue to your placement hub.</p>
+                <h2>Login</h2>
             </div>
 
             <form id="loginForm" class="auth-form" novalidate>
