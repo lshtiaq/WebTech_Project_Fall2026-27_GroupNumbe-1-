@@ -22,28 +22,40 @@ include "../../Controller/registrationController.php"
             <form id="registerForm" class="auth-form" novalidate>
                 <div class="auth-field">
                     <label for="registerFullName">Full Name</label>
-                    <input type="text" id="registerFullName" name="FullName" placeholder="Enter your full name" required>
+                    <input type="text" id="registerFullName" name="FullName" placeholder="Enter your full name" value="<?php echo htmlspecialchars($Name); ?>">
+                    <span class="error">
+                        <?php echo $NameError; ?>
+                    </span>
                 </div>
 
                 <div class="auth-field">
                     <label for="registerStudentID">Student ID</label>
-                    <input type="text" id="registerStudentID" name="StudentID" placeholder="XX-XXXXX-X" required>
+                    <input type="text" id="registerStudentID" name="StudentID" placeholder="XX-XXXXX-X" value="<?php echo htmlspecialchars($ID); ?>">
+                    <span class="error">
+                        <?php echo $IDError; ?>
+                    </span>
                 </div>
 
                 <div class="auth-field">
                     <label for="registerEmail">AIUB Student Email</label>
-                    <input type="email" id="registerEmail" name="Email" placeholder="yourid@student.aiub.edu" required>
+                    <input type="email" id="registerEmail" name="Email" placeholder="yourid@student.aiub.edu" value="<?php echo htmlspecialchars($Email); ?>">
+                    <span class="error">
+                <?php echo $EmailError; ?>
+            </span>
                 </div>
 
                 <div class="auth-field">
                     <label for="registerPhone">Phone Number</label>
-                    <input type="tel" id="registerPhone" name="Phone" placeholder="01XXXXXXXXX" required>
+                    <input type="tel" id="registerPhone" name="Phone" placeholder="01XXXXXXXXX" value="<?php echo htmlspecialchars($Phone); ?>">
+                    <span class="error">
+                <?php echo $PhoneError; ?>
+            </span>
                 </div>
 
                 <div class="auth-field">
                     <label for="registerPassword">Password</label>
                     <div class="password-wrapper">
-                        <input type="password" id="registerPassword" name="Password" placeholder="Create a password" required>
+                        <input type="password" id="registerPassword" name="Password" placeholder="Create a password">
                     </div>
                 </div>
 
