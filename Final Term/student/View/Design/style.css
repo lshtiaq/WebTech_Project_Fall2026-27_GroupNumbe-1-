@@ -651,6 +651,7 @@ button#reset {
     margin: 0;
 }
 
+
 @media (max-width: 600px) {
     .auth-header {
         align-items: flex-start;

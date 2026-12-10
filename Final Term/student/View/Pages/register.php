@@ -1,3 +1,7 @@
+<?php
+include "../../Controller/registrationController.php"
+?>
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -18,48 +22,39 @@
             <form id="registerForm" class="auth-form" novalidate>
                 <div class="auth-field">
                     <label for="registerFullName">Full Name</label>
-                    <input type="text" id="registerFullName" name="FullName" placeholder="Enter your full name" autocomplete="name" required>
-                    <p class="validation-error" id="registerNameError"></p>
+                    <input type="text" id="registerFullName" name="FullName" placeholder="Enter your full name" required>
                 </div>
 
                 <div class="auth-field">
                     <label for="registerStudentID">Student ID</label>
-                    <input type="text" id="registerStudentID" name="StudentID" placeholder="e.g. 24-59556-3" required>
-                    <p class="validation-error" id="registerStudentIDError"></p>
+                    <input type="text" id="registerStudentID" name="StudentID" placeholder="XX-XXXXX-X" required>
                 </div>
 
                 <div class="auth-field">
                     <label for="registerEmail">AIUB Student Email</label>
-                    <input type="email" id="registerEmail" name="Email" placeholder="yourid@student.aiub.edu" autocomplete="email" required>
-                    <p class="validation-error" id="registerEmailError"></p>
+                    <input type="email" id="registerEmail" name="Email" placeholder="yourid@student.aiub.edu" required>
                 </div>
 
                 <div class="auth-field">
                     <label for="registerPhone">Phone Number</label>
-                    <input type="tel" id="registerPhone" name="Phone" placeholder="01XXXXXXXXX" autocomplete="tel" required>
-                    <p class="validation-error" id="registerPhoneError"></p>
+                    <input type="tel" id="registerPhone" name="Phone" placeholder="01XXXXXXXXX" required>
                 </div>
 
                 <div class="auth-field">
                     <label for="registerPassword">Password</label>
                     <div class="password-wrapper">
-                        <input type="password" id="registerPassword" name="Password" placeholder="Create a password" autocomplete="new-password" required>
-                        <button type="button" class="password-toggle" data-target="registerPassword" aria-label="Show password">Show</button>
+                        <input type="password" id="registerPassword" name="Password" placeholder="Create a password" required>
                     </div>
-                    <p class="validation-error" id="registerPasswordError"></p>
                 </div>
 
                 <div class="auth-field">
                     <label for="confirmPassword">Confirm Password</label>
                     <div class="password-wrapper">
-                        <input type="password" id="confirmPassword" name="ConfirmPassword" placeholder="Re-enter your password" autocomplete="new-password" required>
-                        <button type="button" class="password-toggle" data-target="confirmPassword" aria-label="Show password">Show</button>
+                        <input type="password" id="confirmPassword" name="ConfirmPassword" placeholder="Re-enter your password" required>
                     </div>
-                    <p class="validation-error" id="confirmPasswordError"></p>
                 </div>
 
-                <button type="submit" class="auth-submit">Create Account</button>
-                <p class="auth-message" id="registerMessage" aria-live="polite"></p>
+                <input type="submit" id="submit" class="auth-submit" value="Create Account">
             </form>
 
             <p class="auth-switch">Already have an account? <a href="login.php">Login here</a></p>
