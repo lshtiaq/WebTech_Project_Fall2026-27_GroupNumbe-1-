@@ -3,7 +3,7 @@
 require_once __DIR__ . "/../Model/db.php";
 require_once __DIR__ . "/../Model/session.php";
 
-if (!empty($_SESSION["student_id"])) {
+if (!empty($_SESSION["loged_in"])) {
     header("Location: dashboard.php");
     exit();
 }
@@ -30,7 +30,7 @@ function validateRegistrationEmail($email, $studentId)
 {
     if ($email === "") return "Email is required.";
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) ||
-        !preg_match("/^[0-9]{2}-[0-9]{5}-[0-9]@student\.aiub\.edu$/i", $email) ||
+        !preg_match("/^[0-9]{2}-[0-9]{5}-[0-9]@student\\.aiub\\.edu$/i", $email) ||
         strtolower($email) !== strtolower($studentId . "@student.aiub.edu")) {
         return "Use your Student ID followed by @student.aiub.edu.";
     }
@@ -40,7 +40,7 @@ function validateRegistrationEmail($email, $studentId)
 function validateRegistrationPhone($phone)
 {
     if ($phone === "") return "Phone number is required.";
-    if (!preg_match("/^(?:\+88|88)?01[3-9][0-9]{8}$/", $phone)) {
+    if (!preg_match("/^(?:\\+88|88)?01[3-9][0-9]{8}$/", $phone)) {
         return "Enter a valid Bangladeshi mobile number.";
     }
     return "";
@@ -49,13 +49,16 @@ function validateRegistrationPhone($phone)
 function validateRegistrationPassword($password)
 {
     if ($password === "") return "Password is required.";
-    if (!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/", $password)) {
+    if (!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[\\W_]).{8,}$/", $password)) {
         return "Use at least 8 characters with uppercase, lowercase, number and special character.";
     }
     return "";
 }
 
 $Name = $ID = $Email = $Phone = "";
+$Password = "";
+$ConfirmPassword = "";
+
 $Errors = [
     "FullName" => "",
     "StudentID" => "",
@@ -64,6 +67,7 @@ $Errors = [
     "Password" => "",
     "ConfirmPassword" => ""
 ];
+
 $RegistrationError = "";
 
 if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST") {
@@ -87,21 +91,15 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST") {
     }
 
     if (count(array_filter($Errors)) === 0) {
-        try {
-            $db = new Database();
+        $db = new Database();
 
-            if ($db->studentExists($ID, $Email)) {
-                $RegistrationError = "This Student ID or email is already registered.";
-            } else {
-                $hashedPassword = password_hash($Password, PASSWORD_DEFAULT);
-                if ($db->createStudent($ID, $Name, $Email, $Phone, $hashedPassword)) {
-                    header("Location: login.php?registered=1");
-                    exit();
-                }
-                $RegistrationError = "Registration could not be completed. Please try again.";
-            }
-        } catch (Throwable $error) {
-            $RegistrationError = "A database error occurred. Check your database setup and try again.";
+        if ($db->studentExists($ID, $Email)) {
+            $RegistrationError = "This Student ID or email is already registered.";
+        } elseif ($db->createStudent($ID, $Name, $Email, $Phone, $Password)) {
+            header("Location: login.php?registered=1");
+            exit();
+        } else {
+            $RegistrationError = "Registration could not be completed. Please try again.";
         }
     }
 }
