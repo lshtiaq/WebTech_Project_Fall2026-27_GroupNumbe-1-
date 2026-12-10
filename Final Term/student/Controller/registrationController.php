@@ -86,7 +86,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST") {
         $Errors["ConfirmPassword"] = "Passwords do not match.";
     }
 
-    if (in_array("", $Errors, true) && count(array_filter($Errors)) === 0) {
+    if (count(array_filter($Errors)) === 0) {
         try {
             $db = new Database();
 
