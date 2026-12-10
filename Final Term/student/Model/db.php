@@ -13,7 +13,7 @@ class Database
         $this->conn = new mysqli($this->host, $this->user, $this->pass, $this->dbname);
 
         if ($this->conn->connect_error) {
-            die("Database connection failed. Check Model/db.php settings and run schema.sql.");
+            die("Database Connection Failed" . $this->conn->connect_error);
         }
 
         $this->conn->set_charset("utf8mb4");
@@ -52,8 +52,10 @@ class Database
         return $exists;
     }
 
-    public function createStudent($studentId, $fullName, $email, $phone, $hashedPassword)
+    public function createStudent($studentId, $fullName, $email, $phone, $password)
     {
+        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
         $sql = "INSERT INTO students (student_id, full_name, email, phone, password)
                 VALUES (?, ?, ?, ?, ?)";
         $stmt = $this->conn->prepare($sql);
@@ -64,7 +66,7 @@ class Database
         return $success;
     }
 
-    public function loginStudent($studentId)
+    public function loginStudent($studentId, $password)
     {
         $sql = "SELECT id, student_id, full_name, password
                 FROM students WHERE student_id = ?";
@@ -74,7 +76,11 @@ class Database
         $student = $stmt->get_result()->fetch_assoc();
         $stmt->close();
 
-        return $student;
+        if ($student && password_verify($password, $student["password"])) {
+            return $student;
+        }
+
+        return null;
     }
 
     public function getStudentById($studentId)
