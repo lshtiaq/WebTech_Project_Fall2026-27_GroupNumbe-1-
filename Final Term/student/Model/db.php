@@ -5,7 +5,7 @@ class Database
     private $host = "localhost";
     private $user = "root";
     private $pass = "";
-    private $dbname = "aiub_placement_hub";
+    private $dbname = "users";
     private $conn;
 
     public function __construct()
