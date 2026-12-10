@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . "/../../Controller/authController.php"; ?>
 <!doctype html>
 <html lang="en-us">
   <head>
@@ -21,8 +22,8 @@
         </div>
       </div>
       <div class="user-section">
-        <span id="userNameHeader">Welcome, ISHTIAQ AHMED</span>
-        <a href="login.php">Logout</a>
+        <span>Welcome, <?php echo htmlspecialchars(strtoupper($Student["full_name"]), ENT_QUOTES, "UTF-8"); ?></span>
+        <a href="logout.php">Logout</a>
       </div>
     </header>
     <div class="main-container">
