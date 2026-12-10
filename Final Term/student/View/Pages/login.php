@@ -17,7 +17,7 @@ require_once __DIR__ . "/../../Controller/loginController.php";
             <?php if (isset($_GET["registered"])): ?>
                 <p class="auth-message"></p>
             <?php elseif (isset($_GET["logged_out"])): ?>
-                <p class="auth-message">You have been logged out.</p>
+                <p class="auth-message"></p>
             <?php endif; ?>
 
             <?php if ($LoginError !== ""): ?>
