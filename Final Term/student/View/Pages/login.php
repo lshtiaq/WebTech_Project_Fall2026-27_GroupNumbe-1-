@@ -6,7 +6,7 @@ require_once __DIR__ . "/../../Controller/loginController.php";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AIUB Placement Hub - Login</title>
+    <title>AIUB Placement Hub</title>
     <link rel="stylesheet" href="../Design/style.css">
 </head>
 <body class="auth-body">
