@@ -47,6 +47,7 @@ function profileValue($key) {
 
             <fieldset><legend>Academic Information</legend><table>
                 <tr><td><label for="Department">Department:</label></td><td><select id="Department" name="Department" required>
+                    <option value="" <?php echo empty($Student["department"]) ? "selected" : ""; ?>>Select department</option>
                     <?php foreach (["CS", "CSE", "EEE", "BBA", "IPE"] as $department): ?>
                         <option value="<?php echo $department; ?>" <?php echo (($Student["department"] ?? "") === $department) ? "selected" : ""; ?>><?php echo $department; ?></option>
                     <?php endforeach; ?>
