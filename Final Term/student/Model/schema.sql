@@ -1,8 +1,8 @@
-CREATE DATABASE IF NOT EXISTS aiub_placement_hub
+CREATE DATABASE IF NOT EXISTS users
 CHARACTER SET utf8mb4
 COLLATE utf8mb4_unicode_ci;
 
-USE aiub_placement_hub;
+USE users;
 
 CREATE TABLE IF NOT EXISTS students (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
