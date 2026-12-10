@@ -94,6 +94,9 @@ class Database
     public function updateStudentProfile($studentId, $fullName, $email, $phone,
         $department, $cgpa, $graduationYear, $skills, $linkedin, $bio)
     {
+        $cgpa = ($cgpa === "") ? null : $cgpa;
+        $graduationYear = ($graduationYear === "") ? null : $graduationYear;
+
         $sql = "UPDATE students
                 SET full_name = ?, email = ?, phone = ?, department = ?,
                     cgpa = ?, graduation_year = ?, skills = ?, linkedin = ?, bio = ?
