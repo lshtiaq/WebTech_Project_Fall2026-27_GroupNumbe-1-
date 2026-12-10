@@ -16,14 +16,7 @@ if (ini_get("session.use_cookies")) {
     ]);
 }
 
-setcookie("remember_user", "", [
-    "expires" => time() - 3600,
-    "path" => "/",
-    "secure" => !empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off",
-    "httponly" => true,
-    "samesite" => "Lax"
-]);
-
 session_destroy();
 header("Location: login.php?logged_out=1");
 exit();
+
