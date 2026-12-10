@@ -15,7 +15,7 @@ require_once __DIR__ . "/../../Controller/loginController.php";
             <div class="auth-card-heading"><h2>Login</h2></div>
 
             <?php if (isset($_GET["registered"])): ?>
-                <p class="auth-message">Registration successful. You can now log in.</p>
+                <p class="auth-message"></p>
             <?php elseif (isset($_GET["logged_out"])): ?>
                 <p class="auth-message">You have been logged out.</p>
             <?php endif; ?>
@@ -40,7 +40,7 @@ require_once __DIR__ . "/../../Controller/loginController.php";
                 <div class="remember-row">
                     <label class="remember-option" for="rememberMe">
                         <input type="checkbox" id="rememberMe" name="RememberMe" <?php echo $Remember ? "checked" : ""; ?>>
-                        <span>Remember me for 1 hour</span>
+                        <span>Remember me</span>
                     </label>
                 </div>
 
