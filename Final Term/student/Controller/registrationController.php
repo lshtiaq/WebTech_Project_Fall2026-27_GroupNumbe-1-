@@ -1,105 +1,124 @@
 <?php
+require_once __DIR__ ."/../Model/db.php";
 
-require_once __DIR__ . "/../Model/db.php";
-require_once __DIR__ . "/../Model/session.php";
-
-if (!empty($_SESSION["loged_in"])) {
-    header("Location: dashboard.php");
-    exit();
-}
-
-function validateRegistrationName($name)
+function validateName($Name)
 {
-    if ($name === "") return "Full name is required.";
-    if (!preg_match("/^[a-zA-Z][a-zA-Z .'-]{2,49}$/", $name)) {
-        return "Name must be 3-50 characters and contain valid letters.";
-    }
-    return "";
-}
-
-function validateRegistrationStudentId($studentId)
-{
-    if ($studentId === "") return "Student ID is required.";
-    if (!preg_match("/^[0-9]{2}-[0-9]{5}-[0-9]$/", $studentId)) {
-        return "Enter a valid AIUB Student ID (example: 24-59556-3).";
-    }
-    return "";
-}
-
-function validateRegistrationEmail($email, $studentId)
-{
-    if ($email === "") return "Email is required.";
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL) ||
-        !preg_match("/^[0-9]{2}-[0-9]{5}-[0-9]@student\\.aiub\\.edu$/i", $email) ||
-        strtolower($email) !== strtolower($studentId . "@student.aiub.edu")) {
-        return "Use your Student ID followed by @student.aiub.edu.";
-    }
-    return "";
-}
-
-function validateRegistrationPhone($phone)
-{
-    if ($phone === "") return "Phone number is required.";
-    if (!preg_match("/^(?:\\+88|88)?01[3-9][0-9]{8}$/", $phone)) {
-        return "Enter a valid Bangladeshi mobile number.";
-    }
-    return "";
-}
-
-function validateRegistrationPassword($password)
-{
-    if ($password === "") return "Password is required.";
-    if (!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[\\W_]).{8,}$/", $password)) {
-        return "Use at least 8 characters with uppercase, lowercase, number and special character.";
-    }
-    return "";
-}
-
-$Name = $ID = $Email = $Phone = "";
-$Password = "";
-$ConfirmPassword = "";
-
-$Errors = [
-    "FullName" => "",
-    "StudentID" => "",
-    "Email" => "",
-    "Phone" => "",
-    "Password" => "",
-    "ConfirmPassword" => ""
-];
-
-$RegistrationError = "";
-
-if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST") {
-    $Name = trim($_POST["FullName"] ?? "");
-    $ID = trim($_POST["StudentID"] ?? "");
-    $Email = trim($_POST["Email"] ?? "");
-    $Phone = trim($_POST["Phone"] ?? "");
-    $Password = $_POST["Password"] ?? "";
-    $ConfirmPassword = $_POST["ConfirmPassword"] ?? "";
-
-    $Errors["FullName"] = validateRegistrationName($Name);
-    $Errors["StudentID"] = validateRegistrationStudentId($ID);
-    $Errors["Email"] = validateRegistrationEmail($Email, $ID);
-    $Errors["Phone"] = validateRegistrationPhone($Phone);
-    $Errors["Password"] = validateRegistrationPassword($Password);
-
-    if ($ConfirmPassword === "") {
-        $Errors["ConfirmPassword"] = "Please confirm your password.";
-    } elseif ($Password !== $ConfirmPassword) {
-        $Errors["ConfirmPassword"] = "Passwords do not match.";
-    }
-
-    if (count(array_filter($Errors)) === 0) {
-        $db = new Database();
-
-        if ($db->studentExists($ID, $Email)) {
-            $RegistrationError = "This Student ID or email is already registered.";
-        } elseif ($db->createStudent($ID, $Name, $Email, $Phone, $Password)) {
-            header("Location: login.php?registered=1");
-            exit();
-        } else {
-            $RegistrationError = "Registration could not be completed. Please try again.";
+    if($Name == "")
+        {
+            return "Name Required";
+        }   
+    if(!preg_match("/^[a-zA-Z][a-zA-Z .]{2,49}$/", $Name))
+        {
+            return "*Name must start with a letter and contain only letters, spaces or dots (3-50 characters)";
         }
-    }
+    return "";
 }
+
+function validateID($ID): string
+{
+    if($ID == "")
+    {
+        return "*ID is required!";
+    }
+    if (!preg_match("/^\d{2}-\d{5}-\d$/", $ID)) {
+        return "Invalid format!";
+    }
+    return "";
+}
+
+function validateEmail($Email)
+{
+    if($Email == "")
+        {
+            return "*Email Is Required!";
+        }
+    if(!filter_var($Email, FILTER_VALIDATE_EMAIL))
+        {
+            return "*Enter a Valid Email Address!";
+        }
+    return "";
+}
+
+function validatePhone($Phone)
+{
+    if($Phone == "")
+        {
+            return "*Phone Number Required!";
+        }
+    if(!preg_match("/^(?:\+88|88)?01[3-9]\d{8}$/",$Phone))
+        {
+            return "*Enter a valid number!";
+        }
+    return "";
+}
+
+function validatePassword($Password): string
+{
+    if($Password == "")
+    {
+        return "*Password is required!";
+    }
+    if(strlen($Password) < 8)
+    {
+        return "*Password needs be atleast 8 characters!";
+    }
+    if(!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/",$Password))
+    {
+        return "*Invalid Password";
+    }
+    return "";
+}
+
+
+
+function validateConfirmPassword($Password, $ConfirmPassword): string
+{
+    if ($ConfirmPassword == "") {
+        return "*Confirm Password is required!";
+    }
+    if ($ConfirmPassword !== $Password) {
+        return "*Passwords do not match!";
+    }
+    return "";
+}
+
+
+
+$Name = $ID = $Email = $Phone = $Password = $ConfirmPassword = "";
+$NameError = $IDError = $EmailError = $PhoneError = $PasswordError = $ConfirmPasswordError = "";
+
+
+if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
+    {
+        $Name = trim($_POST["Name"] ?? "");
+        $ID = trim($_POST["ID"] ?? "");
+        $Email = trim($_POST["Email"] ?? "");
+        $Phone = trim($_POST["Phone"] ?? "");
+        $Password = $_POST["Password"] ?? "";
+        $ConfirmPassword = $_POST["ConfirmPassword"] ?? "";
+
+        $NameError = validateName($Name);
+        $IDError = validateID($ID);
+        $EmailError = validateEmail($Email);
+        $PhoneError = validatePhone($Phone);
+        $PasswordError = validatePassword($Password);
+        $ConfirmPasswordError = validateConfirmPassword($Password, $ConfirmPassword);
+
+        if($NameError == "" && $IDError == "" && $EmailError == "" && $PhoneError == "" && $PasswordError == "" && $ConfirmPasswordError == "")
+            {
+                $db = new Database();
+                if($db->userExist($ID))
+                    {
+                        $IDError = "User Already Exists";
+                    }
+                else if($db->createUser($Name, $ID, $Email, $Phone, $Password))
+                    {
+                        header("Location: Login.php");
+                        exit();
+                    }
+                else{
+                     $IDError = "Failed for Registration";
+                }
+            }
+    }
+?>
