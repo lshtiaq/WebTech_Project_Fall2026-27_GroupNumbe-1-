@@ -113,7 +113,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                     }
                 else if($db->createUser($Name, $ID, $Email, $Phone, $Password))
                     {
-                        header("Location: Login.php");
+                        header("Location: login.php");
                         exit();
                     }
                 else{

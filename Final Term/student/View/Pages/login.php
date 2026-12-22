@@ -37,6 +37,7 @@ require_once __DIR__ . "/../../Controller/loginController.php";
 
                     <span class="error" style = "color :  red; font-size: 14px;">
                             <?php echo $PasswordError ?>
+                            <?php echo $Message ?>
                     </span>
                 </div>
 
@@ -49,7 +50,6 @@ require_once __DIR__ . "/../../Controller/loginController.php";
                 <input type="submit" id="submit" class="auth-submit" value="Login">
             </form>
 
-            <p> <?php echo $Message ?> </p>
             <p class="auth-switch">Don't have an account? <a href="register.php">Register</a></p>
         </section>
     </main>

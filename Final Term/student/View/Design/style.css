@@ -209,13 +209,16 @@ body{
     border: 5px solid #f3c52f;
     border-radius: 50%;
     background: linear-gradient(135deg, #1596cc, #07549b);
-    color: white;
-    font-size: 45px;
-    font-weight: bold;
 
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+.profile-picture svg {
+    width: 62px;
+    height: 62px;
+    fill: white;
 }
 .profile-details h1 {
     color:black;

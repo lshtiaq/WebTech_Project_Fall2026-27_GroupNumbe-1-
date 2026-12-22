@@ -4,7 +4,7 @@ session_start();
 
 if(!empty($_SESSION["loged_in"]))
     {
-        header("Location: Dashboard.php");
+        header("Location: dashboard.php");
         exit();
     }
 
@@ -26,14 +26,6 @@ function validatePassword($Password): string
     {
         return "*Password is required!";
     }
-    if(strlen($Password) < 8)
-    {
-        return "*Password needs be atleast 8 characters!";
-    }
-    if(!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/",$Password))
-    {
-        return "*Invalid Password";
-    }
     return "";
 }
 
@@ -54,7 +46,7 @@ if(isset($_COOKIE["remember_ID"]))
 
 
 
-if(($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
+if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     {
         $ID = trim($_POST["ID"] ?? "");
         $Password = $_POST["Password"] ?? "";
@@ -66,7 +58,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
 
         if($IDError == "" && $PasswordError == "")
         {
-            $db = new database();
+            $db = new Database();
             $student = $db->loginUser($ID, $Password);
 
 
@@ -75,6 +67,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
                 session_regenerate_id(true);
                 $_SESSION["loged_in"] = true;
                 $_SESSION["ID"] = $ID;
+                $_SESSION["name"] = $student["name"];
                 $Message = "Loged In Success";
 
                 if($Remember)
@@ -92,7 +85,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
             }
             else
             {
-                $Message = "Invalid ID or Password";
+                $Message = "*Invalid ID or Password!";
             }
         }
     }

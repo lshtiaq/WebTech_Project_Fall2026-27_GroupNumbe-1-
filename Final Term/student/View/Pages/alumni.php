@@ -1,3 +1,25 @@
+<?php
+session_start();
+
+if(empty($_SESSION["loged_in"]))
+    {
+        header("Location: login.php");
+        exit();
+    }
+
+require_once __DIR__ . "/../../Model/db.php";
+
+$db = new Database();
+$student = $db->getStudentById($_SESSION["ID"] ?? "");
+
+if(!$student)
+    {
+        header("Location: logout.php");
+        exit();
+    }
+
+$FullName = $student["name"] ?? "";
+?>
 <!doctype html>
 <html lang="en-us">
   <head>
@@ -5,14 +27,14 @@
     <meta name="viewport" content="width=device-width, initial-scale = 1.0" />
     <title>AIUB PLACEMENT HUB</title>
     <link rel="stylesheet" href="../Design/style.css" />
-    <script src="../../JS/script.js" defer></script>
+    <script src="../JS/script.js" defer></script>
   </head>
 
   <body>
     <header class="header">
       <div class="logo-section">
         <div class="logo">
-          <img src="../../Assets/aiub-logo.png" alt="AIUB Logo" />
+          <img src="../Assets/aiub-logo.png" alt="AIUB Logo" />
         </div>
 
         <div class="brand-name">
@@ -21,8 +43,8 @@
         </div>
       </div>
       <div class="user-section">
-        <span id="userNameHeader">Welcome, ISHTIAQ AHMED</span>
-        <a href="login.php">Logout</a>
+        <span id="userNameHeader">Welcome, <?php echo htmlspecialchars(strtoupper($FullName)); ?></span>
+        <a href="logout.php">Logout</a>
       </div>
     </header>
     <div class="main-container">

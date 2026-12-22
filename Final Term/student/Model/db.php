@@ -65,6 +65,27 @@ class Database{
         }
        return null;
     }
+
+    public function getStudentById($ID)
+    {
+        $sql = "SELECT id, student_id, name, email, phone, department, cgpa, graduation_yr, skills, linkedin, bio FROM students WHERE student_id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $ID);
+        $stmt->execute();
+        $student = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        return $student;
+    }
+
+    public function updateStudent($ID, $Name, $Email, $Phone, $Department, $CGPA, $GraduationYear, $Skills, $LinkedIn, $Bio)
+    {
+        $sql = "UPDATE students SET name = ?, email = ?, phone = ?, department = ?, cgpa = ?, graduation_yr = ?, skills = ?, linkedin = ?, bio = ? WHERE student_id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ssssssssss", $Name, $Email, $Phone, $Department, $CGPA, $GraduationYear, $Skills, $LinkedIn, $Bio, $ID);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
 }
 
 

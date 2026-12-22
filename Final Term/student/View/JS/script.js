@@ -1,55 +1,3 @@
-let defaultProfile = {
-    FullName: "Ishtiaq Ahmed",
-    StudentID: "24-59556-3",
-    Email: "24-59556-3@student.aiub.edu",
-    Phone: "01766230046",
-    Department: "CS",
-    CGPA: "3.75",
-    GraduationYear: "2027",
-    Skills: "Html",
-    LinkedIn: "",
-    Bio: ""
-};
-
-function getProfileData()
-{
-    let savedData = localStorage.getItem("studentProfile");
-
-    if(savedData === null)
-    {
-        return defaultProfile;
-    }
-
-    try
-    {
-        return JSON.parse(savedData);
-    }
-    catch(error)
-    {
-        return defaultProfile;
-    }
-}
-
-
-function loadEditProfile()
-{
-    let profile = getProfileData();
-
-    document.getElementById("FullName").value = profile.FullName;
-    document.getElementById("StudentID").value = profile.StudentID;
-    document.getElementById("Email").value = profile.Email;
-    document.getElementById("Phone").value = profile.Phone;
-    document.getElementById("Department").value = profile.Department;
-    document.getElementById("CGPA").value = profile.CGPA;
-    document.getElementById("GraduationYear").value = profile.GraduationYear;
-    document.getElementById("Skills").value = profile.Skills;
-    document.getElementById("LinkedIn").value = profile.LinkedIn;
-    document.getElementById("Bio").value = profile.Bio;
-
-    updateBioCounter();
-}
-
-
 function collect_data()
 {
     let Name = validName();
@@ -64,7 +12,7 @@ function collect_data()
 
     if(Name && Email && Phone && Department && CGPA && Year && Skills && LinkedIn && Bio)
     {
-        saveProfile();
+        return true;
     }
 
     return false;
@@ -265,73 +213,6 @@ function validateBio()
 }
 
 
-function saveProfile()
-{
-    let profile = {
-        FullName: document.getElementById("FullName").value.trim(),
-        StudentID: document.getElementById("StudentID").value,
-        Email: document.getElementById("Email").value.trim(),
-        Phone: document.getElementById("Phone").value.trim(),
-        Department: document.getElementById("Department").value,
-        CGPA: document.getElementById("CGPA").value,
-        GraduationYear: document.getElementById("GraduationYear").value,
-        Skills: document.getElementById("Skills").value.trim(),
-        LinkedIn: document.getElementById("LinkedIn").value.trim(),
-        Bio: document.getElementById("Bio").value.trim()
-    };
-
-    localStorage.setItem("studentProfile", JSON.stringify(profile));
-    window.location.href = "profile.php";
-}
-
-
-function showProfile()
-{
-    let profile = getProfileData();
-    let Initials = "";
-
-    let NameParts = profile.FullName.trim().split(" ");
-
-    for(let i = 0; i < NameParts.length; i++)
-    {
-        if(NameParts[i] !== "")
-        {
-            Initials += NameParts[i].charAt(0).toUpperCase();
-        }
-    }
-
-    document.getElementById("profileInitials").textContent = Initials;
-    document.getElementById("profileName").textContent = profile.FullName;
-    document.getElementById("profileStudentID").textContent = profile.StudentID;
-    document.getElementById("profileEmail").textContent = profile.Email;
-    document.getElementById("profilePhone").textContent = profile.Phone;
-    document.getElementById("profileDepartment").textContent = profile.Department;
-    document.getElementById("profileCGPA").textContent = profile.CGPA;
-    document.getElementById("profileGraduationYear").textContent = profile.GraduationYear;
-    document.getElementById("profileSkills").textContent = profile.Skills;
-    document.getElementById("profileLinkedIn").textContent = profile.LinkedIn || "Not added yet";
-    document.getElementById("profileBio").textContent = profile.Bio || "Not added yet";
-}
-
-
-function showUserName()
-{
-    let profile = getProfileData();
-    let Header = document.getElementById("userNameHeader");
-    let Dashboard = document.getElementById("dashboardName");
-
-    if(Header !== null)
-    {
-        Header.textContent = "Welcome, " + profile.FullName.toUpperCase();
-    }
-
-    if(Dashboard !== null)
-    {
-        Dashboard.textContent = "Hello, " + profile.FullName + "!";
-    }
-}
-
-
 function updateBioCounter()
 {
     let Bio = document.getElementById("Bio");
@@ -351,17 +232,10 @@ function cancelEdit()
 
 document.addEventListener("DOMContentLoaded", function()
 {
-    showUserName();
-
     if(document.getElementById("FullName") !== null)
     {
-        loadEditProfile();
+        updateBioCounter();
 
         document.getElementById("Bio").addEventListener("input", updateBioCounter);
-    }
-
-    if(document.getElementById("profileName") !== null)
-    {
-        showProfile();
     }
 });
