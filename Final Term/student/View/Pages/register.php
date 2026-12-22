@@ -77,8 +77,6 @@ require_once __DIR__ . "/../../Controller/registrationController.php";
             </form>
 
             <p class="auth-switch">Already have an account? <a href="login.php">Login</a></p>
-            <p class="auth-switch">Are you an alumnus? <a href="../../../alumni/View/Pages/alumni-register.php">Alumni Registration</a></p>
-            <p class="auth-switch"><a href="../../../index.html">← Back to role selection</a></p>
         </section>
     </main>
 </body>

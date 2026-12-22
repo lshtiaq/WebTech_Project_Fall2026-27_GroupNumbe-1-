@@ -135,15 +135,6 @@ $activeTopNav = "";
           <span>Already have an account?</span>
           <a class="small-link" href="alumni-login.php">Sign in</a>
         </div>
-
-        <div class="link-row link-row--space-24">
-          <span>Are you a student?</span>
-          <a class="small-link" href="../../../student/View/Pages/register.php">Student Registration</a>
-        </div>
-
-        <div class="link-row link-row--space-24">
-          <a class="small-link" href="../../../index.html">← Back to role selection</a>
-        </div>
       </div>
     </main>
 

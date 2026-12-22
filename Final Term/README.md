@@ -63,7 +63,7 @@ Older static mid-term versions are kept separately in `Mid Term/`.
 - A job posted by an employed alumnus is stored in `jobs` (`status = 'Approved'`) and appears in the student **Job Listings**.
 - Student applications are stored in `job_applications` with `student_user_id`;
   alumni applications use `alumni_user_id`.
-- Login pages of both portals are linked to each other and to the role selection page (`index.html`).
+- The role selection page (`index.html`) links to the Student Login and Alumni Login pages, and each login page links back to the role selection page.
 
 ## Setup with XAMPP
 
