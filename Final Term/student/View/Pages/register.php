@@ -24,7 +24,7 @@ require_once __DIR__ . "/../../Controller/registrationController.php";
                 <div class="auth-field">
                     <label for="registerFullName">Name</label>
                     <input type="text" id="registerFullName" name="Name" placeholder="Enter your full name" value="<?php echo htmlspecialchars($Name); ?>">
-                    <span class="error" style="color :  red; font-size: 14px;">
+                    <span class="error">
                         <?php echo $NameError; ?>
                     </span>
                 </div>
@@ -32,7 +32,7 @@ require_once __DIR__ . "/../../Controller/registrationController.php";
                 <div class="auth-field">
                     <label for="registerStudentID">ID</label>
                     <input type="text" id="registerStudentID" name="ID" placeholder="XX-XXXXX-X" value="<?php echo htmlspecialchars($ID); ?>">
-                    <span class="error" style="color :  red; font-size: 14px;">
+                    <span class="error">
                         <?php echo $IDError; ?>
                     </span>
                 </div>
@@ -40,7 +40,7 @@ require_once __DIR__ . "/../../Controller/registrationController.php";
                 <div class="auth-field">
                     <label for="registerEmail">Student Email</label>
                     <input type="email" id="registerEmail" name="Email" placeholder="yourid@student.aiub.edu" value="<?php echo htmlspecialchars($Email); ?>">
-                    <span class="error" style="color :  red; font-size: 14px;">
+                    <span class="error">
                         <?php echo $EmailError; ?>
                     </span>
                 </div>
@@ -48,7 +48,7 @@ require_once __DIR__ . "/../../Controller/registrationController.php";
                 <div class="auth-field">
                     <label for="registerPhone">Phone Number</label>
                     <input type="tel" id="registerPhone" name="Phone" placeholder="01XXXXXXXXX" value="<?php echo htmlspecialchars($Phone); ?>">
-                    <span class="error" style="color :  red; font-size: 14px;">
+                    <span class="error">
                         <?php echo $PhoneError; ?>
                     </span>
                 </div>
@@ -58,7 +58,7 @@ require_once __DIR__ . "/../../Controller/registrationController.php";
                     <div class="password-wrapper">
                         <input type="password" id="registerPassword" name="Password" placeholder="Create a password">
                     </div>
-                    <span class="error" style="color :  red; font-size: 14px;">
+                    <span class="error">
                         <?php echo $PasswordError; ?>
                     </span>
                 </div>
@@ -68,7 +68,7 @@ require_once __DIR__ . "/../../Controller/registrationController.php";
                     <div class="password-wrapper">
                         <input type="password" id="confirmPassword" name="ConfirmPassword" placeholder="Re-enter your password">
                     </div>
-                    <span class="error" style="color :  red; font-size: 14px;">
+                    <span class="error">
                         <?php echo $ConfirmPasswordError; ?>
                     </span>
                 </div>

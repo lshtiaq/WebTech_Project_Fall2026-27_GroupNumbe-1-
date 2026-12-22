@@ -86,6 +86,134 @@ class Database{
         $stmt->close();
         return $success;
     }
+
+    public function getAlumniList()
+    {
+        $sql = "SELECT full_name, department, degree, graduation_year, job_title, company_name, location, professional_bio, skills, linkedin_url FROM alumni_users ORDER BY id ASC";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $alumniList = array();
+        while($row = $result->fetch_assoc())
+            {
+                $alumniList[] = $row;
+            }
+        $stmt->close();
+        return $alumniList;
+    }
+
+    public function getAvailableJobs()
+    {
+        $sql = "SELECT id, company_name, company_short_code, job_title, job_category, job_type, work_location, work_mode, vacancies, salary_range, experience_level, application_deadline, job_description, required_skills, posted_date FROM jobs WHERE status = 'Approved' AND application_deadline >= CURDATE() ORDER BY posted_date DESC, id DESC";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $jobList = array();
+        while($row = $result->fetch_assoc())
+            {
+                $jobList[] = $row;
+            }
+        $stmt->close();
+        return $jobList;
+    }
+
+    public function getJobById($JobId)
+    {
+        $sql = "SELECT id, company_name, company_short_code, company_website, industry, job_title, job_category, job_type, work_location, work_mode, vacancies, salary_range, experience_level, application_deadline, job_description, responsibilities, educational_requirements, required_skills, additional_requirements, status, posted_date FROM jobs WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $JobId);
+        $stmt->execute();
+        $job = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        return $job;
+    }
+
+    public function getStudentAppliedJobIds($StudentUserId)
+    {
+        $sql = "SELECT job_id FROM job_applications WHERE student_user_id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $StudentUserId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $jobIds = array();
+        while($row = $result->fetch_assoc())
+            {
+                $jobIds[] = (int)$row["job_id"];
+            }
+        $stmt->close();
+        return $jobIds;
+    }
+
+    public function studentHasApplied($JobId, $StudentUserId)
+    {
+        $sql = "SELECT id FROM job_applications WHERE job_id = ? AND student_user_id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ii", $JobId, $StudentUserId);
+        $stmt->execute();
+        $stmt->store_result();
+        $hasApplied = $stmt->num_rows() > 0;
+        $stmt->close();
+        return $hasApplied;
+    }
+
+    public function createStudentApplication($JobId, $StudentUserId, $ApplicantName, $AppliedPosition, $Email, $Phone, $CvPath, $CoverLetter, $PortfolioURL)
+    {
+        $Status = "Under Review";
+        $AppliedAt = date("Y-m-d");
+        $sql = "INSERT INTO job_applications (job_id, alumni_user_id, student_user_id, applicant_name, applied_position, email, phone, cv_path, cover_letter, portfolio_url, status, applied_at) VALUES (?, NULL, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("iisssssssss", $JobId, $StudentUserId, $ApplicantName, $AppliedPosition, $Email, $Phone, $CvPath, $CoverLetter, $PortfolioURL, $Status, $AppliedAt);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
+
+    public function countAvailableJobs()
+    {
+        $sql = "SELECT COUNT(*) AS total FROM jobs WHERE status = 'Approved' AND application_deadline >= CURDATE()";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute();
+        $row = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        return (int)($row["total"] ?? 0);
+    }
+
+    public function countAlumni()
+    {
+        $sql = "SELECT COUNT(*) AS total FROM alumni_users";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute();
+        $row = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        return (int)($row["total"] ?? 0);
+    }
+
+    public function countStudentApplications($StudentUserId)
+    {
+        $sql = "SELECT COUNT(*) AS total FROM job_applications WHERE student_user_id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $StudentUserId);
+        $stmt->execute();
+        $row = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        return (int)($row["total"] ?? 0);
+    }
+
+    public function getLatestJobs($Limit)
+    {
+        $sql = "SELECT id, company_name, job_title, work_location FROM jobs WHERE status = 'Approved' AND application_deadline >= CURDATE() ORDER BY posted_date DESC, id DESC LIMIT ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $Limit);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $jobList = array();
+        while($row = $result->fetch_assoc())
+            {
+                $jobList[] = $row;
+            }
+        $stmt->close();
+        return $jobList;
+    }
 }
 
 

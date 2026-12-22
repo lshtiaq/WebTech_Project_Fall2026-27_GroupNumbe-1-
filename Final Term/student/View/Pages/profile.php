@@ -1,33 +1,5 @@
 <?php
-session_start();
-
-if(empty($_SESSION["loged_in"]))
-    {
-        header("Location: login.php");
-        exit();
-    }
-
-require_once __DIR__ . "/../../Model/db.php";
-
-$db = new Database();
-$student = $db->getStudentById($_SESSION["ID"] ?? "");
-
-if(!$student)
-    {
-        header("Location: logout.php");
-        exit();
-    }
-
-$FullName = $student["name"] ?? "";
-$StudentID = $student["student_id"] ?? "";
-$Email = $student["email"] ?? "";
-$Phone = $student["phone"] ?? "";
-$Department = $student["department"] ?? "";
-$CGPA = $student["cgpa"] ?? "";
-$GraduationYear = $student["graduation_yr"] ?? "";
-$Skills = $student["skills"] ?? "";
-$LinkedIn = $student["linkedin"] ?? "";
-$Bio = $student["bio"] ?? "";
+require_once __DIR__ . "/../../Controller/profileController.php";
 ?>
 <!doctype html>
 <html lang="en-us">
@@ -71,9 +43,7 @@ $Bio = $student["bio"] ?? "";
       <div class="profile-container">
         <section class="profile-header">
           <div class="profile-picture">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="white" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
-            </svg>
+            <img src="../Assets/user-icon.png" alt="User Icon" />
           </div>
 
           <div class="profile-details">

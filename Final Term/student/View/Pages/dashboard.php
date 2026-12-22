@@ -1,24 +1,5 @@
 <?php
-session_start();
-
-if(empty($_SESSION["loged_in"]))
-    {
-        header("Location: login.php");
-        exit();
-    }
-
-require_once __DIR__ . "/../../Model/db.php";
-
-$db = new Database();
-$student = $db->getStudentById($_SESSION["ID"] ?? "");
-
-if(!$student)
-    {
-        header("Location: logout.php");
-        exit();
-    }
-
-$FullName = $student["name"] ?? "";
+require_once __DIR__ . "/../../Controller/dashboardController.php";
 ?>
 <!doctype html>
 <html lang="en-us">
@@ -69,23 +50,18 @@ $FullName = $student["name"] ?? "";
 
             <section class="stats-container">
                 <div class="blue-card">
-                    <h2>5</h2>
+                    <h2><?php echo (int)$OpenJobsCount; ?></h2>
                     <p>Open jobs</p>
                 </div>
 
                 <div class="yellow-card">
-                    <h2>6</h2>
+                    <h2><?php echo (int)$AlumniCount; ?></h2>
                     <p>Alumni</p>
                 </div>
 
                 <div class="red-card">
-                    <h2>0</h2>
+                    <h2><?php echo (int)$ApplicationCount; ?></h2>
                     <p>CVs dropped</p>
-                </div>
-
-                <div class="green-card">
-                    <h2>0</h2>
-                    <p>Chats</p>
                 </div>
             </section>
 
@@ -95,29 +71,29 @@ $FullName = $student["name"] ?? "";
                 </div>
 
                 <div class="job-list">
+                    <?php
+                    if(count($LatestJobs) > 0)
+                        {
+                            foreach($LatestJobs as $Job)
+                                {
+                    ?>
                     <div class="job-item">
                         <div class="job-info">
-                            <h3>Junior Web Developer</h3>
-                            <p>Brain Station 23 | Dhaka</p>
+                            <h3><?php echo htmlspecialchars($Job["Title"]); ?></h3>
+                            <p><?php echo htmlspecialchars($Job["Meta"]); ?></p>
                         </div>
-                        <a href="#" class="view-button">View</a>
+                        <a href="applyJob.php?job_id=<?php echo (int)$Job["Id"]; ?>" class="view-button">View</a>
                     </div>
-
-                    <div class="job-item">
-                        <div class="job-info">
-                            <h3>Data Analyst Intern</h3>
-                            <p>bKash | Dhaka</p>
-                        </div>
-                        <a href="#" class="view-button">View</a>
-                    </div>
-
-                    <div class="job-item">
-                        <div class="job-info">
-                            <h3>Network Trainee Engineer</h3>
-                            <p>Grameenphone | Dhaka</p>
-                        </div>
-                        <a href="#" class="view-button">View</a>
-                    </div>
+                    <?php
+                                }
+                        }
+                    else
+                        {
+                    ?>
+                    <p class="empty-message">No available jobs right now.</p>
+                    <?php
+                        }
+                    ?>
                 </div>
             </section>
         </main>

@@ -2,7 +2,7 @@
 require_once __DIR__ . "/../Model/db.php";
 session_start();
 
-if(empty($_SESSION["loged_in"]))
+if(empty($_SESSION["loged_in"]) || empty($_SESSION["ID"]))
     {
         header("Location: login.php");
         exit();

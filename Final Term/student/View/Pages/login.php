@@ -24,7 +24,7 @@ require_once __DIR__ . "/../../Controller/loginController.php";
                     <label for="loginStudentID">Student ID</label>
                     <input type="text" id="loginStudentID" name="ID" placeholder="Enter your student ID" value="<?php echo htmlspecialchars($ID) ?>">
 
-                     <span class="error" style = "color :  red; font-size: 14px;">
+                     <span class="error">
                          <?php echo $IDError?>
                      </span>
                 </div>
@@ -35,7 +35,7 @@ require_once __DIR__ . "/../../Controller/loginController.php";
                         <input type="password" id="loginPassword" name="Password" placeholder="Enter your password">
                     </div>
 
-                    <span class="error" style = "color :  red; font-size: 14px;">
+                    <span class="error">
                             <?php echo $PasswordError ?>
                             <?php echo $Message ?>
                     </span>

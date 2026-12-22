@@ -51,7 +51,7 @@ require_once __DIR__ . "/../../Controller/editProfileController.php";
                         <td><label for="FullName">Full Name:</label></td>
                         <td>
                             <input type="text" id="FullName" name="FullName" value="<?php echo htmlspecialchars($FullName); ?>">
-                            <p class="validation-error" id="NameError"><?php echo $NameError; ?></p>
+                            <span class="error" id="NameError"><?php echo $NameError; ?></span>
                         </td>
                     </tr>
 
@@ -66,7 +66,7 @@ require_once __DIR__ . "/../../Controller/editProfileController.php";
                         <td><label for="Email">Email:</label></td>
                         <td>
                             <input type="email" id="Email" name="Email" value="<?php echo htmlspecialchars($Email); ?>">
-                            <p class="validation-error" id="EmailError"><?php echo $EmailError; ?></p>
+                            <span class="error" id="EmailError"><?php echo $EmailError; ?></span>
                         </td>
                     </tr>
 
@@ -74,7 +74,7 @@ require_once __DIR__ . "/../../Controller/editProfileController.php";
                         <td><label for="Phone">Phone:</label></td>
                         <td>
                             <input type="tel" id="Phone" name="Phone" value="<?php echo htmlspecialchars($Phone); ?>">
-                            <p class="validation-error" id="PhoneError"><?php echo $PhoneError; ?></p>
+                            <span class="error" id="PhoneError"><?php echo $PhoneError; ?></span>
                         </td>
                     </tr>
                 </table>
@@ -94,7 +94,7 @@ require_once __DIR__ . "/../../Controller/editProfileController.php";
                                 <option value="BBA" <?php if($Department == "BBA") echo "selected"; ?>>BBA</option>
                                 <option value="IPE" <?php if($Department == "IPE") echo "selected"; ?>>IPE</option>
                             </select>
-                            <p class="validation-error" id="DepartmentError"><?php echo $DepartmentError; ?></p>
+                            <span class="error" id="DepartmentError"><?php echo $DepartmentError; ?></span>
                         </td>
                     </tr>
 
@@ -102,7 +102,7 @@ require_once __DIR__ . "/../../Controller/editProfileController.php";
                         <td><label for="CGPA">CGPA:</label></td>
                         <td>
                             <input type="number" id="CGPA" name="CGPA" value="<?php echo htmlspecialchars($CGPA); ?>" step="0.01" min="0" max="4">
-                            <p class="validation-error" id="CGPAError"><?php echo $CGPAError; ?></p>
+                            <span class="error" id="CGPAError"><?php echo $CGPAError; ?></span>
                         </td>
                     </tr>
 
@@ -110,7 +110,7 @@ require_once __DIR__ . "/../../Controller/editProfileController.php";
                         <td><label for="GraduationYear">Graduation Year:</label></td>
                         <td>
                             <input type="number" id="GraduationYear" name="GraduationYear" value="<?php echo htmlspecialchars($GraduationYear); ?>">
-                            <p class="validation-error" id="YearError"><?php echo $YearError; ?></p>
+                            <span class="error" id="YearError"><?php echo $YearError; ?></span>
                         </td>
                     </tr>
                 </table>
@@ -124,7 +124,7 @@ require_once __DIR__ . "/../../Controller/editProfileController.php";
                         <td><label for="Skills">Skills:</label></td>
                         <td>
                             <input type="text" id="Skills" name="Skills" value="<?php echo htmlspecialchars($Skills); ?>">
-                            <p class="validation-error" id="SkillsError"><?php echo $SkillsError; ?></p>
+                            <span class="error" id="SkillsError"><?php echo $SkillsError; ?></span>
                         </td>
                     </tr>
 
@@ -132,7 +132,7 @@ require_once __DIR__ . "/../../Controller/editProfileController.php";
                         <td><label for="LinkedIn">LinkedIn:</label></td>
                         <td>
                             <input type="url" id="LinkedIn" name="LinkedIn" placeholder="https://linkedin.com/in/yourname" value="<?php echo htmlspecialchars($LinkedIn); ?>">
-                            <p class="validation-error" id="LinkedInError"><?php echo $LinkedInError; ?></p>
+                            <span class="error" id="LinkedInError"><?php echo $LinkedInError; ?></span>
                         </td>
                     </tr>
 
@@ -141,13 +141,13 @@ require_once __DIR__ . "/../../Controller/editProfileController.php";
                         <td>
                             <textarea id="Bio" name="Bio" maxlength="200" placeholder="Tell recruiters about yourself"><?php echo htmlspecialchars($Bio); ?></textarea>
                             <p class="counter" id="BioCounter">0/200</p>
-                            <p class="validation-error" id="BioError"><?php echo $BioError; ?></p>
+                            <span class="error" id="BioError"><?php echo $BioError; ?></span>
                         </td>
                     </tr>
                 </table>
             </fieldset>
 
-            <p class="validation-error"><?php echo $Message; ?></p>
+            <span class="error"><?php echo $Message; ?></span>
 
             <div class="buttons">
                 <input type="submit" id="submit" value="Save changes">
