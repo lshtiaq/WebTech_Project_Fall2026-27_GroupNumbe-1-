@@ -13,8 +13,6 @@ Final Term/
 ├── index.html                  # Role selection landing page (Student / Alumni)
 ├── README.md                   # This file
 ├── style.css                   # Landing page styles
-├── database/
-│   └── placement_hub.sql       # Complete database schema + seed companies
 ├── student/                    # Student Portal (PHP, MVC)
 │   ├── Controller/             # Login, registration, dashboard, profile, jobs, alumni, apply job
 │   ├── Model/db.php            # Database class for the student portal
@@ -54,10 +52,10 @@ Older static mid-term versions are kept separately in `Mid Term/`.
 - Alumni directory and student directory (search / filter, detail pages)
 - Find jobs, job details, apply to jobs with PDF CV, and view own applications
 - Post and manage jobs (available when employment status is **Employed**)
-- Companies page (seeded from the SQL file), notifications and career support
+- Companies page (loaded from the database), notifications and career support
 
 ### How the two portals connect
-- Both portals use the same `placement_hub` database (`Final Term/database/placement_hub.sql`).
+- Both portals use the same `placement_hub` database.
 - Students appear in the alumni portal's **Student Directory** (`students` table).
 - Alumni appear in the student portal's **Alumni List** (`alumni_users` table).
 - A job posted by an employed alumnus is stored in `jobs` (`status = 'Approved'`) and appears in the student **Job Listings**.
@@ -70,14 +68,7 @@ Older static mid-term versions are kept separately in `Mid Term/`.
 1. Copy the project folder into your XAMPP `htdocs` directory, for example:
    `C:\xampp\htdocs\WebTech_Project`
 2. Start **Apache** and **MySQL** from the XAMPP Control Panel.
-3. Import the database:
-   - phpMyAdmin → Import → choose `Final Term/database/placement_hub.sql`, or
-   - command line:
-     ```powershell
-     C:\xampp\mysql\bin\mysql.exe -u root < "Final Term\database\placement_hub.sql"
-     ```
-   The script is safe to run again: it creates missing tables with
-   `CREATE TABLE IF NOT EXISTS` and adds the default companies with `INSERT IGNORE`.
+3. Make sure the `placement_hub` database exists in MySQL (already set up in the local XAMPP MySQL). The SQL file is not included in the repository.
 4. Database credentials are configured in both:
    - `Final Term/student/Model/db.php`
    - `Final Term/alumni/Model/db.php`

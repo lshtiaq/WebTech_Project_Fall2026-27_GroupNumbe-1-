@@ -9,7 +9,6 @@ that share one `placement_hub` database.
 ## Final project
 - Folder: [`Final Term/`](Final%20Term)
 - Landing page: `Final Term/index.html` (links to Student Login and Alumni Login)
-- Database schema: [`Final Term/database/placement_hub.sql`](Final%20Term/database/placement_hub.sql)
 - Setup guide and feature list: [`Final Term/README.md`](Final%20Term/README.md)
 
 ## Branches
