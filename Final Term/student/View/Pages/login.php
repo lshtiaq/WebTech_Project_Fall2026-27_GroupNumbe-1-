@@ -42,7 +42,7 @@ require_once __DIR__ . "/../../Controller/loginController.php";
                 </div>
 
                 <div class="remember-row">
-                    <label class="remember-option" for="rememberMe">
+                    <label class="remember-option" for="remember">
                         <input type="checkbox" id="remember" name="Remember" <?php if($Remember) echo "Checked" ?> > Remember me
                     </label>
                 </div>

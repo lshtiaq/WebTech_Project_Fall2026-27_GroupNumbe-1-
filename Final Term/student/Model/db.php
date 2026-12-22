@@ -39,6 +39,18 @@ class Database{
         return $exist;
     }
 
+    public function emailExist($Email, $ExcludeID = "")
+    {
+        $sql = "SELECT id FROM students WHERE email = ? AND student_id != ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt -> bind_param("ss", $Email, $ExcludeID);
+        $stmt -> execute();
+        $stmt -> store_result();
+        $exist = $stmt->num_rows()>0;
+        $stmt -> close();
+        return $exist;
+    }
+
     public function createUser($Name, $ID, $Email, $Phone, $Password)
     {
         $hashedPassword = password_hash($Password, PASSWORD_DEFAULT);

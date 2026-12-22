@@ -179,7 +179,11 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
         if($NameError == "" && $EmailError == "" && $PhoneError == "" && $DepartmentError == "" && $CGPAError == "" && $YearError == "" && $SkillsError == "" && $LinkedInError == "" && $BioError == "")
             {
-                if($db->updateStudent($StudentID, $FullName, $Email, $Phone, $Department, $CGPA, $GraduationYear, $Skills, $LinkedIn, $Bio))
+                if($db->emailExist($Email, $StudentID))
+                    {
+                        $EmailError = "Email Already Exists";
+                    }
+                else if($db->updateStudent($StudentID, $FullName, $Email, $Phone, $Department, $CGPA, $GraduationYear, $Skills, $LinkedIn, $Bio))
                     {
                         $_SESSION["name"] = $FullName;
                         header("Location: profile.php");

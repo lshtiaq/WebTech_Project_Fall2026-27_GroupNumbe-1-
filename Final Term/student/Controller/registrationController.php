@@ -1,15 +1,26 @@
 <?php
 require_once __DIR__ ."/../Model/db.php";
+session_start();
 
-function validateName($Name)
+if(!empty($_SESSION["loged_in"]))
+    {
+        header("Location: dashboard.php");
+        exit();
+    }
+
+function validateName(string $Name): string
 {
     if($Name == "")
         {
-            return "Name Required";
-        }   
-    if(!preg_match("/^[a-zA-Z][a-zA-Z .]{2,49}$/", $Name))
+            return "* Please enter your full name.";
+        }
+    if(strlen($Name) < 6 || !preg_match("/^[A-Za-z][A-Za-z .'-]*$/", $Name))
         {
-            return "*Name must start with a letter and contain only letters, spaces or dots (3-50 characters)";
+            return "Name must contain at least 6 letters and valid characters.";
+        }
+    if(strlen($Name) > 20)
+        {
+            return "Name must be less than 20 letters and valid characters.";
         }
     return "";
 }
@@ -26,28 +37,28 @@ function validateID($ID): string
     return "";
 }
 
-function validateEmail($Email)
+function validateEmail(string $Email): string
 {
     if($Email == "")
         {
-            return "*Email Is Required!";
+            return "* Please enter your email.";
         }
-    if(!filter_var($Email, FILTER_VALIDATE_EMAIL))
+    if(!preg_match("/^[^\s@]+@student\.aiub\.edu$/i", $Email))
         {
-            return "*Enter a Valid Email Address!";
+            return "Enter a valid AIUB student email address.";
         }
     return "";
 }
 
-function validatePhone($Phone)
+function validatePhone(string $Phone): string
 {
     if($Phone == "")
         {
-            return "*Phone Number Required!";
+            return "* Please enter your phone number.";
         }
-    if(!preg_match("/^(?:\+88|88)?01[3-9]\d{8}$/",$Phone))
+    if(!preg_match("/^01[3-9][0-9]{8}$/", $Phone))
         {
-            return "*Enter a valid number!";
+            return "Enter a valid 11-digit Bangladeshi mobile number.";
         }
     return "";
 }
@@ -110,6 +121,10 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                 if($db->userExist($ID))
                     {
                         $IDError = "User Already Exists";
+                    }
+                else if($db->emailExist($Email))
+                    {
+                        $EmailError = "Email Already Exists";
                     }
                 else if($db->createUser($Name, $ID, $Email, $Phone, $Password))
                     {
