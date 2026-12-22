@@ -59,6 +59,15 @@ $activeTopNav = "";
           <span>New to the portal?</span>
           <a class="small-link" href="alumni-register.php">Create alumni account</a>
         </div>
+
+        <div class="link-row link-row--space-22">
+          <span>Are you a student?</span>
+          <a class="small-link" href="../../../student/View/Pages/login.php">Student Login</a>
+        </div>
+
+        <div class="link-row link-row--space-22">
+          <a class="small-link" href="../../../index.html">← Back to role selection</a>
+        </div>
       </div>
     </main>
 

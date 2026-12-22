@@ -91,3 +91,25 @@ footer {
     text-align: center;
     padding: 15px;
 }
+
+.role-note {
+    margin: 28px 0 0;
+    font-size: 17px;
+    color: #24364b;
+}
+
+.role-note a {
+    color: #07549b;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.role-note a:hover {
+    text-decoration: underline;
+}
+
+.role-note--muted {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #5b6f86;
+}
