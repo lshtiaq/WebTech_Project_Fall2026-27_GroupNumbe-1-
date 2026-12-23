@@ -8,9 +8,8 @@ if(empty($_SESSION["loged_in"]) || empty($_SESSION["ID"]))
     {
         if($IsAjaxSearch)
             {
-                header("Content-Type: application/json; charset=UTF-8");
                 http_response_code(401);
-                echo json_encode(array("error" => "Unauthorized"));
+                echo "Unauthorized";
                 exit();
             }
         header("Location: login.php");
@@ -125,24 +124,25 @@ if(!$student)
     {
         if($IsAjaxSearch)
             {
-                header("Content-Type: application/json; charset=UTF-8");
                 http_response_code(401);
-                echo json_encode(array("error" => "Unauthorized"));
+                echo "Unauthorized";
                 exit();
             }
         header("Location: logout.php");
         exit();
     }
 
+$FullName = $student["name"] ?? "";
+
 if($IsAjaxSearch)
     {
-        header("Content-Type: application/json; charset=UTF-8");
         $Search = trim($_POST["search"] ?? "");
         $Rows = $db->getAlumniList($Search);
-        echo json_encode(array("items" => buildAlumniList($Rows)));
-        exit();
+    }
+else
+    {
+        $Rows = $db->getAlumniList();
     }
 
-$FullName = $student["name"] ?? "";
-$AlumniList = buildAlumniList($db->getAlumniList());
+$AlumniList = buildAlumniList($Rows);
 ?>

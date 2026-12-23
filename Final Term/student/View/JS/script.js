@@ -241,122 +241,22 @@ document.addEventListener("DOMContentLoaded", function()
 });
 
 
-function escapeAlumniHtml(Value)
-{
-    let Text = Value === null || Value === undefined ? "" : String(Value);
-
-    return Text
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-}
-
-function buildAlumniCard(Alumni)
-{
-    let Html = '<div class="alumni-card">';
-
-    Html += '<div class="alumni-card-top">';
-    Html += '<div class="alumni-avatar"><img src="../Assets/user-icon.png" alt="User Icon" /></div>';
-    Html += '<div class="alumni-identity">';
-    Html += "<h3>" + escapeAlumniHtml(Alumni.Name) + "</h3>";
-    Html += '<p class="alumni-role">' + escapeAlumniHtml(Alumni.Headline) + "</p>";
-    Html += "</div>";
-    Html += "</div>";
-
-    Html += '<p class="alumni-meta">' + escapeAlumniHtml(Alumni.Meta) + "</p>";
-
-    if(Alumni.Location !== "")
-    {
-        Html += '<p class="alumni-location">' + escapeAlumniHtml(Alumni.Location) + "</p>";
-    }
-
-    if(Alumni.Skills.length > 0)
-    {
-        Html += '<div class="alumni-skills">';
-
-        for(let Index = 0; Index < Alumni.Skills.length; Index++)
-        {
-            Html += '<span class="alumni-skill">' + escapeAlumniHtml(Alumni.Skills[Index]) + "</span>";
-        }
-
-        Html += "</div>";
-    }
-
-    if(Alumni.Bio !== "")
-    {
-        Html += '<p class="alumni-bio">' + escapeAlumniHtml(Alumni.Bio) + "</p>";
-    }
-
-    if(Alumni.LinkedInValid)
-    {
-        Html += '<div class="alumni-actions">';
-        Html += '<a class="linkedin-button" href="' + escapeAlumniHtml(Alumni.LinkedIn) + '" target="_blank" rel="noopener noreferrer">LinkedIn</a>';
-        Html += "</div>";
-    }
-
-    Html += "</div>";
-
-    return Html;
-}
-
-let AlumniSearchRequest = null;
-
 function searchAlumni()
 {
-    let SearchInput = document.getElementById("alumniSearch");
-    let AlumniList = document.getElementById("alumniList");
-
-    if(SearchInput === null || AlumniList === null)
-    {
-        return;
-    }
-
-    let Search = SearchInput.value.trim();
-
-    if(AlumniSearchRequest !== null)
-    {
-        AlumniSearchRequest.abort();
-    }
-
+    let search = document.getElementById("alumniSearch").value;
+    let response = document.getElementById("alumniList");
     let xhttp = new XMLHttpRequest();
-    AlumniSearchRequest = xhttp;
-
-    xhttp.onreadystatechange = function()
-    {
-        if(xhttp.readyState == 4 && xhttp.status == 200)
+    xhttp.onreadystatechange = function(){
+        if(this.readyState == 4 && this.status == 200)
         {
-            let Data = null;
-            try
-            {
-                Data = JSON.parse(xhttp.responseText);
-            }
-            catch(Error)
-            {
-                return;
-            }
-
-            let Items = Data && Data.items ? Data.items : [];
-
-            if(Items.length === 0)
-            {
-                AlumniList.innerHTML = '<p class="empty-message">No alumni found matching "' + escapeAlumniHtml(Search) + '".</p>';
-                return;
-            }
-
-            let Html = "";
-
-            for(let Index = 0; Index < Items.length; Index++)
-            {
-                Html += buildAlumniCard(Items[Index]);
-            }
-
-            AlumniList.innerHTML = Html;
+            response.innerHTML = this.responseText;
         }
-    };
-
-    xhttp.open("POST", "../../Controller/alumniController.php", true);
+        else if(this.readyState == 4)
+        {
+            response.innerHTML = "Error " + this.responseText;
+        }
+    }
+    xhttp.open("POST", "alumni.php", true);
     xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-    xhttp.send("searchAlumni=1&search=" + encodeURIComponent(Search));
+    xhttp.send("searchAlumni=1&search="+encodeURIComponent(search));
 }
