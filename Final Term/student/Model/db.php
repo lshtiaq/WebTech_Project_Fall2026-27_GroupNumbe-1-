@@ -99,10 +99,21 @@ class Database{
         return $success;
     }
 
-    public function getAlumniList()
+    public function getAlumniList($Search = "")
     {
-        $sql = "SELECT full_name, department, degree, graduation_year, job_title, company_name, location, professional_bio, skills, linkedin_url FROM alumni_users ORDER BY id ASC";
-        $stmt = $this->conn->prepare($sql);
+        if($Search != "")
+            {
+                $SearchPattern = "%" . $Search . "%";
+                $sql = "SELECT full_name, department, degree, graduation_year, job_title, company_name, location, professional_bio, skills, linkedin_url FROM alumni_users WHERE full_name LIKE ? ORDER BY id ASC";
+                $stmt = $this->conn->prepare($sql);
+                $stmt->bind_param("s", $SearchPattern);
+            }
+        else
+            {
+                $sql = "SELECT full_name, department, degree, graduation_year, job_title, company_name, location, professional_bio, skills, linkedin_url FROM alumni_users ORDER BY id ASC";
+                $stmt = $this->conn->prepare($sql);
+            }
+
         $stmt->execute();
         $result = $stmt->get_result();
         $alumniList = array();

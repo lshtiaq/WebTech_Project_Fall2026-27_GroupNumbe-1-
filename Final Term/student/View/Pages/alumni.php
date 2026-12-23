@@ -41,7 +41,11 @@ require_once __DIR__ . "/../../Controller/alumniController.php";
         </aside>
 
         <main class="dashboard">
-            <div class="alumni-list">
+            <div class="alumni-search">
+                <input type="text" id="alumniSearch" name="search" placeholder="Search alumni by name..." aria-label="Search alumni by name" oninput="searchAlumni()" />
+            </div>
+
+            <div class="alumni-list" id="alumniList">
                     <?php
                     if(count($AlumniList) > 0)
                         {
